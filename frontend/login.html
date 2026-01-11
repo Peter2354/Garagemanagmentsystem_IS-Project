@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login - AutoCare System</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>🚗 AutoCare</h1>
+                <h2>Welcome Back</h2>
+                <p>Log in to manage your vehicle services</p>
+            </div>
+
+            <form id="loginForm" class="auth-form" onsubmit="return false;">
+                <div id="loginMessage" style="display: none;" class="error-message"></div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+                <!-- Removed User Type -->
+                <button type="submit" class="btn btn-primary btn-block">
+                    Log In
+                </button>
+            </form>
+
+            <p class="mt-4 text-center">
+                Need an account? <a href="register.html" class="link">Register here</a>
+            </p>
+            <p class="mt-2 text-center">
+                <a href="index.html" class="link">Return to Home</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare Garage - Our Services</title>
+    <meta name="description" content="View our full catalog of professional automotive services, from essential maintenance to specialized paint and buffing services.">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* PAGE-SPECIFIC STYLES FOR SERVICES.HTML */
+
+        /* Services Hero - Consistent Blue Gradient */
+        .services-hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            padding: 8rem 0 5rem 0; 
+            color: white;
+            text-align: center;
+            margin-top: 60px; /* Offset for fixed navbar */
+        }
+        
+        .services-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .services-hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        /* Service Category Wrapper (Spacing Fix) */
+        .service-category-section {
+            padding: 5rem 0; /* Reduced padding for consistency */
+        }
+
+        /* Search Bar Styling */
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto 3rem auto; /* Adjusted bottom margin */
+            position: relative;
+        }
+        
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.25rem;
+            z-index: 2;
+        }
+
+        #serviceSearch {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.5rem; 
+            font-size: 1.1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background-color: var(--muted);
+            color: var(--foreground);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        #serviceSearch:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.2);
+        }
+
+        /* Service Grid and Cards */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--glass-background-color);
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.15); 
+            border-color: var(--primary);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem; /* Increased margin for better spacing */
+            color: var(--primary); 
+            transition: color 0.3s, transform 0.3s; /* Added transition for dynamic effect */
+        }
+        
+        /* DYNAMIC ICON EFFECT - APPLIED TO ALL CARDS */
+        .service-card:hover .service-icon {
+            color: var(--secondary); /* Change icon color to exciting secondary on hover */
+            transform: scale(1.1);
+        }
+        
+        /* Style for Detailing/Specialty sections to use the border style */
+        .detailing-section .service-icon {
+            color: var(--secondary); 
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        /* Override hover for specialty icons to keep the secondary color focus */
+        .detailing-section .service-card:hover .service-icon {
+            background-color: var(--secondary);
+            color: var(--background); /* Invert text color on hover */
+            transform: scale(1.1);
+        }
+
+        /* Service Tag/Badge */
+        .service-tag {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--background);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem; /* Consistent spacing */
+        }
+        
+        .service-card h3 {
+            margin-bottom: 0.75rem; /* Consistent spacing */
+        }
+
+        .service-card p {
+            /* Ensure even vertical distribution */
+            flex-grow: 1; 
+            margin-bottom: 1.5rem; 
+        }
+
+        .service-card .btn-primary {
+            margin-top: auto; 
+        }
+        
+        /* Consistency for section background */
+        .specialty-bg {
+            background-color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🚗 AutoCare Garage</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="login.html" class="btn-nav">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="services-hero">
+        <div class="container">
+            <h1 class="animate-on-scroll">A Full Spectrum of Automotive Care</h1>
+            <p class="animate-on-scroll">From essential maintenance to advanced bodywork, find exactly what your vehicle needs.</p>
+            <a href="login.html" class="btn btn-secondary animate-on-scroll" data-delay="600" style="margin-top: 1rem;">Book a Service Now</a>
+        </div>
+    </header>
+
+    <section style="padding-top: 2rem; padding-bottom: 0;">
+        <div class="container">
+            <div class="search-container animate-on-scroll" data-delay="0">
+                <i class="fas fa-search"></i>
+                <input type="text" id="serviceSearch" onkeyup="filterServices()" placeholder="Search for a service, e.g., 'Brakes', 'Paint Job', 'Alignment'...">
+            </div>
+        </div>
+    </section>
+
+    <section class="service-category-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Essential Maintenance & Diagnostics</h2>
+            <p class="section-subtitle animate-on-scroll">Keeping your vehicle running smoothly and safely is our priority.</p>
+            
+            <div class="service-grid">
+                <div class="service-card animate-on-scroll" data-delay="0">
+                    <div class="service-icon"><i class="fas fa-oil-can"></i></div>
+                    <h3>Engine Oil & Filter Service</h3>
+                    <p>High-grade lubricants and filters, crucial fluid top-offs, and a multi-point safety inspection for engine longevity.</p>
+                    <a href="register.html" class="btn btn-primary">View Pricing</a>
+                </div>
+                
+                <div class="service-card animate-on-scroll" data-delay="100">
+                    <div class="service-icon"><i class="fas fa-car-crash"></i></div>
+                    <h3>Brake System Inspection & Repair</h3>
+                    <p>Comprehensive check of pads, rotors, drums, and brake fluid. We guarantee maximum stopping power and safety.</p>
+                    <a href="register.html" class="btn btn-primary">View Pricing</a>
+                </div>
+                
+                <div class="service-card animate-on-scroll" data-delay="200">
+                    <div class="service-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Advanced Engine Diagnostics</h3>
+                    <p>Using state-of-the-art systems to accurately pinpoint issues related to your Check Engine Light (CEL) and performance.</p>
+                    <a href="register.html" class="btn btn-primary">View Pricing</a>
+                </div>
+                
+                <div class="service-card animate-on-scroll" data-delay="300">
+                    <div class="service-icon"><i class="fas fa-filter"></i></div>
+                    <h3>Fluids, Wipers, & Cabin Filters</h3>
+                    <p>Replacement of air and fuel filters, and flushes for coolant, power steering, and transmission fluids.</p>
+                    <a href="register.html" class="btn btn-primary">View Pricing</a>
+                </div>
+
+                <div class="service-card animate-on-scroll" data-delay="400">
+                    <div class="service-icon"><i class="fas fa-car-battery"></i></div>
+                    <h3>Battery Health & Charging System</h3>
+                    <p>Testing battery charge, alternator output, and starter condition to prevent unexpected breakdowns.</p>
+                    <a href="register.html" class="btn btn-primary">View Pricing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="service-category-section specialty-bg">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Tires, Wheels, and Running Gear</h2>
+            <p class="section-subtitle animate-on-scroll">Ensuring optimal traction, handling, and ride comfort.</p>
+            
+            <div class="service-grid">
+                <div class="service-card animate-on-scroll" data-delay="0">
+                    <div class="service-icon"><i class="fas fa-dot-circle"></i></div> 
+                    <h3>Tire Replacement & Balancing</h3>
+                    <p>Selection, mounting, and precise balancing of new tires for all makes and models, using premium brands.</p>
+                    <a href="register.html" class="btn btn-primary">View Pricing</a>
+                </div>
+                
+                <div class="service-card animate-on-scroll" data-delay="100">
+                    <div class="service-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Precision Wheel Alignment</h3>
+                    <p>Computerized alignment correction to prevent uneven tire wear and ensure straight-line vehicle tracking.</p>
+                    <a href="register.html" class="btn btn-primary">View Pricing</a>
+                </div>
+                
+                <div class="service-card animate-on-scroll" data-delay="200">
+                    <div class="service-icon"><i class="fas fa-wrench"></i></div> <h3>Tire Puncture Repair & Rotation</h3>
+                    <p>Professional, permanent repairs for punctures and comprehensive rotation to maximize tread life.</p>
+                    <a href="register.html" class="btn btn-primary">View Pricing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-category-section detailing-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Specialty Bodywork & Vehicle Detailing</h2>
+            <p class="section-subtitle animate-on-scroll">Restore your vehicle's aesthetic appeal with our expert services.</p>
+            
+            <div class="service-grid">
+                <div class="service-card animate-on-scroll" data-delay="0">
+                    <div class="service-icon"><i class="fas fa-spray-can"></i></div>
+                    <span class="service-tag">PREMIUM</span>
+                    <h3>Full Vehicle Respray & Paint Match</h3>
+                    <p>From minor panel repair to a complete color change, delivering factory-quality finishes with guaranteed color matching.</p>
+                    <a href="register.html" class="btn btn-primary">Get Quote</a>
+                </div>
+                
+                <div class="service-card animate-on-scroll" data-delay="100">
+                    <div class="service-icon"><i class="fas fa-gem"></i></div>
+                    <span class="service-tag">POPULAR</span>
+                    <h3>High-Gloss Buffing & Paint Correction</h3>
+                    <p>Remove swirl marks, light scratches, and oxidation to restore deep, brilliant shine to your vehicle's clear coat.</p>
+                    <a href="register.html" class="btn btn-primary">Book Detailing</a>
+                </div>
+                
+                <div class="service-card animate-on-scroll" data-delay="200">
+                    <div class="service-icon"><i class="fas fa-couch"></i></div>
+                    <span class="service-tag">INTERIOR</span>
+                    <h3>Full Interior Deep Cleaning & Sanitation</h3>
+                    <p>Deep cleaning of upholstery, carpets, and plastics, including full HVAC sanitization to eliminate odors and allergens.</p>
+                    <a href="register.html" class="btn btn-primary">Book Detailing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-category-section specialty-bg">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Complex Systems & Climate Control</h2>
+            <p class="section-subtitle animate-on-scroll">Specialist service for major mechanical and environmental systems.</p>
+            
+            <div class="service-grid">
+                <div class="service-card animate-on-scroll" data-delay="0">
+                    <div class="service-icon"><i class="fas fa-shuttle-van"></i></div>
+                    <h3>Suspension & Steering Systems</h3>
+                    <p>Repair and replacement of shocks, struts, ball joints, and power steering components for a smooth, controlled ride.</p>
+                    <a href="register.html" class="btn btn-primary">Schedule Checkup</a>
+                </div>
+                
+                <div class="service-card animate-on-scroll" data-delay="100">
+                    <div class="service-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Transmission Service & Repair</h3>
+                    <p>Expert diagnostics and service for both automatic and manual transmissions, including fluid flush and full rebuilds.</p>
+                    <a href="register.html" class="btn btn-primary">Schedule Checkup</a>
+                </div>
+                
+                <div class="service-card animate-on-scroll" data-delay="200">
+                    <div class="service-icon"><i class="fas fa-gas-pump"></i></div>
+                    <h3>Exhaust System Replacement</h3>
+                    <p>Repair of mufflers, pipes, and catalytic converters to ensure compliance, quiet operation, and peak engine performance.</p>
+                    <a href="register.html" class="btn btn-primary">Schedule Checkup</a>
+                </div>
+                
+                <div class="service-card animate-on-scroll" data-delay="300">
+                    <div class="service-icon"><i class="fas fa-snowflake"></i></div>
+                    <h3>HVAC & Air Conditioning Service</h3>
+                    <p>Full-service AC re-gas, leak detection, and heater core repair to ensure your climate control system is always effective.</p>
+                    <a href="register.html" class="btn btn-primary">Schedule Checkup</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta primary-bg animate-on-scroll">
+        <div class="container">
+            <h2>Ready to book your next service?</h2>
+            <p>Use our digital platform to schedule, track, and pay for your service effortlessly.</p>
+            <a href="register.html" class="btn btn-secondary">Book Your Appointment</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AutoCare Garage Management System. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="main.js"></script>
+    
+    <script>
+        function filterServices() {
+            const searchInput = document.getElementById('serviceSearch');
+            const filter = searchInput.value.toUpperCase();
+            const serviceCards = document.querySelectorAll('.service-card');
+            
+            let anyVisible = false;
+
+            serviceCards.forEach(card => {
+                const title = card.querySelector('h3').textContent || "";
+                const description = card.querySelector('p').textContent || "";
+                
+                if (title.toUpperCase().includes(filter) || description.toUpperCase().includes(filter)) {
+                    card.style.display = "flex"; 
+                    anyVisible = true;
+                } else {
+                    card.style.display = "none"; 
+                }
+                
+                // Manage animation classes based on search
+                if (filter === "") {
+                     card.classList.add('animate-on-scroll');
+                } else {
+                     card.classList.remove('animate-on-scroll');
+                }
+            });
+            
+            // Hide/Show parent sections based on filter results
+            const sections = document.querySelectorAll('.service-category-section');
+            sections.forEach(section => {
+                const visibleCards = section.querySelectorAll('.service-card[style*="display: flex"]');
+                if (visibleCards.length === 0 && filter !== "") {
+                    section.style.display = 'none';
+                } else {
+                    // Restore section to block display when filter is removed or cards are visible
+                    section.style.display = 'block'; 
+                }
+            });
+            
+            // Optional: Provide feedback if no services match (you could add a message element)
+            // if (!anyVisible && filter !== "") {
+            //     console.log("No services match the search.");
+            // }
+        }
+    </script>
+</body>
+</html>

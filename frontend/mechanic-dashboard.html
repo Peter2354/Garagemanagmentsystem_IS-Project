@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanic Dashboard - AutoCare</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS for initial hiding of dashboard sections and routing logic */
+        .dashboard-content-section:not(:target) {
+            display: none;
+        }
+
+        #dashboard-content {
+            position: relative;
+        }
+
+        .job-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-filter .btn {
+            background-color: var(--muted);
+            border: 1px solid var(--border);
+            color: var(--muted-foreground);
+        }
+
+        .job-filter .btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Profile Grid for better layout */
+        .profile-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        @media (max-width: 600px) {
+            .profile-details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="dashboard-nav">
+        <div class="nav-brand">
+            <h2>🚗 AutoCare</h2>
+        </div>
+        <div class="nav-user">
+            <span id="userName">Welcome, Mechanic</span>
+            <button onclick="logout()" class="btn btn-small btn-secondary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu" id="sidebar-menu">
+                <li><a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#assigned-jobs"><i class="fas fa-list-check"></i> Assigned Jobs</a></li>
+                <li><a href="#history"><i class="fas fa-check-double"></i> Completed Jobs</a></li>
+                <li><a href="#profile"><i class="fas fa-user-circle"></i> My Profile</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-main" id="dashboard-content">
+
+            <section id="dashboard" class="dashboard-content-section">
+                <div class="dashboard-header">
+                    <h1>Mechanic Dashboard Overview</h1>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Jobs Assigned</h3>
+                        <p class="stat-number" id="totalJobsCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Jobs In Progress</h3>
+                        <p class="stat-number red" id="inProgressCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Jobs Completed (Total)</h3>
+                        <p class="stat-number green" id="completedMonthCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Overall Completion Rate</h3>
+                        <p class="stat-number green" id="completionRate">0%</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="assigned-jobs" class="dashboard-content-section">
+                <div class="dashboard-header">
+                    <h1>Active Service Jobs</h1>
+                    <div class="job-filter">
+                        <button class="btn btn-small active" data-filter="all">All Jobs</button>
+                        <button class="btn btn-small" data-filter="pending">Pending</button>
+                        <button class="btn btn-small" data-filter="in-progress">In Progress</button>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <h2>Current Assignments</h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Job ID</th>
+                                    <th>Vehicle</th>
+                                    <th>Customer</th>
+                                    <th>Service Type</th>
+                                    <th>Assigned Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assignedJobsTable">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="history" class="dashboard-content-section">
+                <div class="dashboard-header">
+                    <h1>Completed Service History</h1>
+                </div>
+
+                <div class="data-card">
+                    <h2>Job History</h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Job ID</th>
+                                    <th>Vehicle</th>
+                                    <th>Customer</th>
+                                    <th>Service Type</th>
+                                    <th>Completed Date</th>
+                                    <th>Notes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="completedJobsTable">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="profile" class="dashboard-content-section">
+                <div class="dashboard-header">
+                    <h1>My Profile</h1>
+                </div>
+
+                <div class="section-card">
+                    <h2>Personal Information</h2>
+                    <div class="profile-details-grid">
+                        <p><strong>Name:</strong> <span id="profileName"></span></p>
+                        <p><strong>Staff ID:</strong> <span id="profileStaffId"></span></p>
+                        <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                        <p><strong>Role:</strong> <span id="profileRole"></span></p>
+                        <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
+                        <p><strong>Total Jobs Completed:</strong> <span id="profileCompletedCount">0</span></p>
+                    </div>
+                    <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted-foreground);">* Profile details
+                        are managed by the Administrator.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Job Card Management Modal -->
+    <div id="jobCardModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 900px;">
+            <span class="close" onclick="closeModal('jobCardModal')">&times;</span>
+            <h2>Manage Job Card</h2>
+
+            <input type="hidden" id="jobCardId">
+
+            <div class="job-card-info">
+                <p><strong>Booking ID:</strong> <span id="jobCardBookingId"></span></p>
+                <p><strong>Vehicle:</strong> <span id="jobCardVehicle"></span></p>
+                <p><strong>Customer:</strong> <span id="jobCardCustomer"></span></p>
+                <p><strong>Service:</strong> <span id="jobCardService"></span></p>
+            </div>
+
+            <hr style="margin: 1.5rem 0;">
+
+            <!-- Diagnosis Section -->
+            <div class="form-section">
+                <h3>Diagnosis & Notes</h3>
+                <div class="form-group">
+                    <label for="diagnosisText">Diagnosis</label>
+                    <textarea id="diagnosisText" rows="4" placeholder="Enter diagnosis and notes..."></textarea>
+                </div>
+                <button onclick="saveDiagnosis()" class="btn btn-secondary">Save Diagnosis</button>
+            </div>
+
+            <hr style="margin: 1.5rem 0;">
+
+            <!-- Parts Section -->
+            <div class="form-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>Parts Used</h3>
+                    <button onclick="openAddPartModal()" class="btn btn-secondary">Add Part</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Part Name</th>
+                                <th>Part Number</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="partsUsedTable">
+                            <tr>
+                                <td colspan="5" class="no-data">No parts used yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <hr style="margin: 1.5rem 0;">
+
+            <!-- Complete Job Section -->
+            <div class="form-section">
+                <button onclick="openCompleteJobModal()" class="btn btn-primary" style="width: 100%;">Complete Job &
+                    Generate Invoice</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Part Modal -->
+    <div id="addPartModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addPartModal')">&times;</span>
+            <h2>Add Part to Job</h2>
+
+            <div class="form-group">
+                <label for="partSelect">Select Part *</label>
+                <select id="partSelect" required>
+                    <option value="">Select a part</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="partQuantity">Quantity *</label>
+                <input type="number" id="partQuantity" min="1" required>
+            </div>
+
+            <button onclick="addPartToJob()" class="btn btn-primary">Add Part</button>
+        </div>
+    </div>
+
+    <!-- Complete Job Modal -->
+    <div id="completeJobModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('completeJobModal')">&times;</span>
+            <h2>Complete Job</h2>
+
+            <p style="margin-bottom: 1.5rem;">Enter the labor cost to complete this job. An invoice will be
+                automatically generated with parts cost + labor cost + 16% VAT.</p>
+
+            <div class="form-group">
+                <label for="laborCost">Labor Cost (KES) *</label>
+                <input type="number" id="laborCost" min="0" step="0.01" required placeholder="e.g., 5000.00">
+            </div>
+
+            <button onclick="completeJob()" class="btn btn-primary">Complete Job & Generate Invoice</button>
+        </div>
+    </div>
+
+    <!-- Update Job Status Modal -->
+    <div id="updateStatusModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('updateStatusModal')">&times;</span>
+            <h2>Update Job Status</h2>
+
+            <input type="hidden" id="updateStat    usJobCardId">
+            <input type="hidden" id="updateStatusBookingId">
+
+            <div class="job-card-info">
+                <p><strong>Current Status:</strong> <span id="updateStatusCurrent"></span></p>
+            </div>
+
+            <div class="form-group">
+                <label for="statusSelect">Select New Status *</label>
+                <select id="statusSelect" required>
+                    <option value="">-- Select Status --</option>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Ready for Review">Ready for Review</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="laborCostGroup" style="display: none;">
+                <label for="updateLaborCost">Labor Cost (KES) *</label>
+                <input type="number" id="updateLaborCost" min="0" step="0.01" placeholder="e.g., 5000.00">
+            </div>
+
+            <button onclick="submitStatusUpdate()" class="btn btn-primary">Update Status</button>
+        </div>
+    </div>
+
+    <script src="mechanic-dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,255 @@
+/* auth.css - Updated for consistent dark theme, readability, and dynamic validation */
+
+/* Global Auth Container */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background); 
+    padding: 2rem;
+}
+
+/* Auth Card/Form Wrapper */
+.auth-card {
+    background: var(--muted); 
+    border-radius: 12px;
+    padding: 2.5rem;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4); 
+    color: var(--foreground); 
+    border: 1px solid var(--border);
+    /* NEW: Fade-in and subtle lift animation */
+    animation: fadeInSlideUp 0.6s ease-out;
+}
+
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-header h1 {
+    color: var(--primary); 
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.auth-header h2 {
+    color: var(--foreground); 
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.auth-header p {
+    color: var(--muted-foreground); 
+}
+
+/* Form Styles */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    text-align: left;
+    position: relative; /* Keep for potential future use or contained elements */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--foreground);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    /* Revert padding-right since we don't need space for an icon */
+    padding: 0.75rem 1rem; 
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: hsl(210, 15%, 15%); 
+    color: var(--foreground);
+    transition: all 0.3s;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px hsla(198, 85%, 50%, 0.2);
+}
+
+/* --- Validation Feedback Styles (Text-Only) --- */
+/* Show Success State */
+.form-group input.success,
+.form-group select.success {
+    border-color: var(--success) !important;
+}
+
+/* Show Error State */
+.form-group input.error,
+.form-group select.error {
+    border-color: var(--error) !important;
+}
+
+/* Error Text Message Style */
+.error-message {
+    font-size: 0.85rem;
+    color: var(--error);
+    margin-top: 0.5rem;
+    display: none; /* Hidden by default */
+}
+
+.error-message.show {
+    display: block; /* Shown when validation fails */
+}
+/* ----------------------------------------------- */
+
+
+.form-group small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* --- Password Strength Meter (EXISTING) --- */
+.password-strength-container {
+    margin-top: 0.5rem;
+}
+
+.strength-bar {
+    height: 8px;
+    border-radius: 4px;
+    background-color: var(--border);
+    overflow: hidden;
+    margin-bottom: 0.4rem;
+}
+
+.strength-meter {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.strength-text {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+}
+
+.strength-low { background-color: var(--error); color: var(--error); }
+.strength-medium { background-color: var(--warning); color: var(--warning); }
+.strength-high { background-color: var(--success); color: var(--success); }
+
+
+/* Auth Footer */
+.auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.auth-footer p {
+    color: var(--muted-foreground); 
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.auth-footer a,
+.link {
+    color: var(--primary); 
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.auth-footer a:hover,
+.link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
+}
+
+/* Success Dialog */
+.dialog-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.dialog-overlay.show {
+    display: flex;
+}
+
+.dialog {
+    background: var(--muted);
+    padding: 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border);
+}
+
+.dialog-icon {
+    font-size: 3rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.dialog h3 {
+    color: var(--foreground);
+    margin-bottom: 0.75rem;
+}
+
+.dialog p {
+    color: var(--muted-foreground);
+    margin-bottom: 1.5rem;
+}

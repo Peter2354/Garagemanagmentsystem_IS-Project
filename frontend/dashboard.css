@@ -1,0 +1,475 @@
+/* Dashboard Styles */
+.dashboard-nav {
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    /* Keep nav fixed at the top */
+    top: 0;
+    z-index: 10;
+}
+
+.nav-brand h2 {
+    color: var(--primary);
+    font-size: 1.5rem;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-user span {
+    color: var(--foreground);
+    font-weight: 500;
+}
+
+/* Main Layout */
+.dashboard-container {
+    display: flex;
+    min-height: calc(100vh - 70px);
+    /* Adjust height for full screen minus nav */
+    background-color: var(--background);
+    color: var(--foreground);
+}
+
+/* Sidebar - Fixed/Sticky */
+.sidebar {
+    width: 250px;
+    background: var(--muted);
+    border-right: 1px solid var(--border);
+    padding: 2rem 0;
+    flex-shrink: 0;
+    /* Make sidebar fixed */
+    position: sticky;
+    top: 70px;
+    /* Stick below the nav bar */
+    height: calc(100vh - 70px);
+    /* Full height minus nav */
+    overflow-y: auto;
+    /* Allow scrolling if sidebar content is too long */
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem 2rem;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: all 0.3s;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-menu li a:hover {
+    background-color: hsl(210, 15%, 25%);
+    /* Darker hover */
+    color: var(--foreground);
+}
+
+.sidebar-menu li a.active {
+    background-color: var(--background);
+    color: var(--primary);
+    border-left: 4px solid var(--primary);
+}
+
+/* Main Content Area */
+.dashboard-main {
+    flex-grow: 1;
+    padding: 2rem;
+    background-color: var(--background);
+    overflow-y: auto;
+    /* Allow main content to scroll */
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-header h1 {
+    font-size: 2rem;
+    color: var(--foreground);
+}
+
+.dashboard-content-section {
+    padding-bottom: 2rem;
+}
+
+/* Stat Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--muted);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+}
+
+.stat-card h3 {
+    font-size: 1rem;
+    color: var(--muted-foreground);
+    margin-bottom: 0.5rem;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--secondary);
+    /* Use secondary for key numbers */
+}
+
+/* Section Card (General content wrapper) */
+.section-card {
+    background: var(--muted);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+}
+
+.section-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-card h2 {
+    font-size: 1.5rem;
+    color: var(--foreground);
+}
+
+/* --- Table Styles (Enhanced for Dark Theme) --- */
+.table-container {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+table thead {
+    background-color: hsl(210, 15%, 25%);
+    /* Slightly darker header */
+    color: var(--muted-foreground);
+    text-align: left;
+}
+
+table th {
+    padding: 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+}
+
+table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 0.95rem;
+}
+
+table tbody tr:hover {
+    background-color: hsl(210, 15%, 25%);
+    /* Subtle row hover */
+}
+
+.no-data {
+    text-align: center;
+    font-style: italic;
+    color: var(--muted-foreground);
+    padding: 2rem !important;
+}
+
+/* Status Tags */
+.status {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-pending {
+    background-color: rgba(255, 165, 0, 0.2);
+    /* Orange tone */
+    color: var(--warning);
+}
+
+.status-in-progress {
+    background-color: rgba(30, 144, 255, 0.2);
+    /* Blue tone */
+    color: var(--primary);
+}
+
+.status-completed {
+    background-color: rgba(50, 205, 50, 0.2);
+    /* Green tone */
+    color: var(--success);
+}
+
+.status-urgent {
+    background-color: rgba(255, 0, 0, 0.2);
+    /* Red tone */
+    color: var(--error);
+}
+
+/* --- Modals (New and Existing) --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    /* Dark semi-transparent backdrop */
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.3s ease;
+}
+
+.modal-content {
+    background-color: var(--muted);
+    /* Use muted for the modal card */
+    padding: 2.5rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 550px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transition: transform 0.3s ease;
+    border: 1px solid var(--border);
+}
+
+.modal-content h2 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: var(--muted-foreground);
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close:hover {
+    color: var(--foreground);
+}
+
+/* Modal Form Groups (Reusing styles from main.css where possible) */
+.modal-content .form-group {
+    margin-bottom: 1rem;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--foreground);
+    font-size: 0.95rem;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="password"],
+.modal-content input[type="number"],
+.modal-content input[type="date"],
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--background);
+    /* Darker input background */
+    color: var(--foreground);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 1rem;
+}
+
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.2);
+}
+
+.modal-content button[type="submit"] {
+    margin-top: 1.5rem;
+    width: 100%;
+}
+
+
+/* Action Buttons */
+.action-btn {
+    padding: 0.5rem 1rem;
+    margin-right: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.action-btn.view,
+.action-btn.assign {
+    /* Assign button is styled like 'view' */
+    background: var(--primary);
+    color: white;
+}
+
+.action-btn.edit {
+    background: var(--secondary);
+    color: var(--background);
+}
+
+.action-btn.delete {
+    background: var(--error);
+    color: white;
+}
+
+.action-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .dashboard-main {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-nav {
+        padding: 1rem;
+    }
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 0;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 0 1rem;
+    }
+
+    .sidebar-menu li {
+        flex-shrink: 0;
+    }
+
+    .sidebar-menu li a {
+        padding: 0.5rem 1rem;
+        border-left: none !important;
+        border-bottom: 4px solid transparent;
+    }
+
+    .sidebar-menu li a.active {
+        border-bottom: 4px solid var(--primary);
+        border-left: none !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .modal-content {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Low Stock Alert Styles */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.alert-warning {
+    background-color: rgba(255, 165, 0, 0.15);
+    border-left-color: var(--warning);
+    color: var(--warning);
+}
+
+.alert strong {
+    font-weight: 700;
+}
+
+.low-stock-row {
+    background-color: rgba(255, 165, 0, 0.1) !important;
+}
+
+.low-stock-row:hover {
+    background-color: rgba(255, 165, 0, 0.15) !important;
+}

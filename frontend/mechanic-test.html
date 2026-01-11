@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanic Dashboard Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Mechanic Dashboard - System Test</h1>
+
+    <div class="test-section">
+        <h2>Step 1: Check Session</h2>
+        <button onclick="testSession()">Test Session</button>
+        <div id="sessionResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Step 2: Test API Connection</h2>
+        <button onclick="testBookingsAPI()">Test Bookings API</button>
+        <div id="bookingsResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Step 3: Test Inventory API</h2>
+        <button onclick="testInventoryAPI()">Test Inventory API</button>
+        <div id="inventoryResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Step 4: Test Job Cards API</h2>
+        <button onclick="testJobCardsAPI()">Test Job Cards API</button>
+        <div id="jobCardsResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Quick Actions</h2>
+        <button onclick="createTestSession()">Create Test Session (Mechanic)</button>
+        <button onclick="clearSession()">Clear Session</button>
+        <button onclick="window.location.href='mechanic-dashboard.html'">Go to Dashboard</button>
+    </div>
+
+    <script>
+        const API_BASE = '../backend';
+
+        function testSession() {
+            const result = document.getElementById('sessionResult');
+            const session = sessionStorage.getItem('currentUser');
+
+            if (session) {
+                const user = JSON.parse(session);
+                result.innerHTML = `<p class="success">✅ Session Found</p><pre>${JSON.stringify(user, null, 2)}</pre>`;
+            } else {
+                result.innerHTML = `<p class="error">❌ No Session Found</p><p>Click "Create Test Session" to create one.</p>`;
+            }
+        }
+
+        function createTestSession() {
+            // Create a test mechanic session
+            const testUser = {
+                staff_id: 1,
+                id: 1,
+                firstName: "Test",
+                first_name: "Test",
+                lastName: "Mechanic",
+                last_name: "Mechanic",
+                email: "mechanic@test.com",
+                role: "Mechanic",
+                type: "Mechanic"
+            };
+
+            sessionStorage.setItem('currentUser', JSON.stringify(testUser));
+            alert('Test session created! Now test the session.');
+            testSession();
+        }
+
+        function clearSession() {
+            sessionStorage.removeItem('currentUser');
+            alert('Session cleared');
+            testSession();
+        }
+
+        function testBookingsAPI() {
+            const result = document.getElementById('bookingsResult');
+            result.innerHTML = '<p>Loading...</p>';
+
+            fetch(`${API_BASE}/bookings.php`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    result.innerHTML = `<p class="success">✅ API Working</p><p>Found ${data.length} bookings</p><pre>${JSON.stringify(data.slice(0, 2), null, 2)}</pre>`;
+                })
+                .catch(error => {
+                    result.innerHTML = `<p class="error">❌ API Error: ${error.message}</p>`;
+                });
+        }
+
+        function testInventoryAPI() {
+            const result = document.getElementById('inventoryResult');
+            result.innerHTML = '<p>Loading...</p>';
+
+            fetch(`${API_BASE}/inventory.php`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    result.innerHTML = `<p class="success">✅ API Working</p><p>Found ${data.length} parts</p><pre>${JSON.stringify(data.slice(0, 2), null, 2)}</pre>`;
+                })
+                .catch(error => {
+                    result.innerHTML = `<p class="error">❌ API Error: ${error.message}</p>`;
+                });
+        }
+
+        function testJobCardsAPI() {
+            const result = document.getElementById('jobCardsResult');
+            result.innerHTML = '<p>Loading...</p>';
+
+            const session = sessionStorage.getItem('currentUser');
+            if (!session) {
+                result.innerHTML = '<p class="error">❌ No session. Create test session first.</p>';
+                return;
+            }
+
+            const user = JSON.parse(session);
+            const staffId = user.staff_id || user.id;
+
+            fetch(`${API_BASE}/job_cards.php?staff_id=${staffId}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    result.innerHTML = `<p class="success">✅ API Working</p><p>Found ${data.length} job cards for staff_id ${staffId}</p><pre>${JSON.stringify(data.slice(0, 2), null, 2)}</pre>`;
+                })
+                .catch(error => {
+                    result.innerHTML = `<p class="error">❌ API Error: ${error.message}</p>`;
+                });
+        }
+
+        // Auto-test session on load
+        window.onload = function () {
+            testSession();
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,396 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* --- SEMI-DARK & EXCITING THEME --- */
+    
+    /* Primary Colors: Electric Blue/Cyan */
+    --primary: hsl(198, 85%, 50%);         
+    --primary-dark: hsl(198, 85%, 40%);    
+    
+    /* Secondary Colors: Electric Green/Lime */
+    --secondary: hsl(140, 65%, 50%);       
+    --secondary-dark: hsl(140, 65%, 40%);  
+    
+    /* Core Background & Text Colors */
+    --background: hsl(210, 15%, 12%);      /* Deep Dark Blue-Gray */
+    --foreground: hsl(210, 20%, 90%);      /* Light White/Gray for text */
+    --muted: hsl(210, 15%, 20%);           /* Slightly lighter dark background for sections/cards */
+    --muted-foreground: hsl(210, 10%, 60%);/* Lighter Gray for secondary text */
+    --border: hsl(210, 15%, 30%);          /* Subtle border color */
+
+    /* Utility Colors */
+    --error: hsl(0, 70%, 55%);             
+    --success: var(--secondary);           
+    --warning: hsl(40, 90%, 55%);          
+    
+    /* Glassmorphism for Dark Theme */
+    --glass-background-color: rgba(30, 40, 50, 0.4); /* Dark translucent */
+    --glass-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --glass-border-color: rgba(60, 80, 100, 0.5);
+    --glass-blur: 10px;
+    
+    /* Convenience for use in rgba(var(--primary-rgb), 0.1) */
+    --primary-rgb: 35, 185, 230; 
+    --secondary-rgb: 90, 200, 80;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: var(--foreground);
+    background-color: var(--background);
+    transition: background-color 0.5s, color 0.5s; /* Smooth transition for theme change */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Navigation --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(30, 40, 50, 0.95); /* Semi-transparent dark background */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand h2 {
+    color: var(--primary);
+    font-size: 1.6rem;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--foreground);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding: 0.rem 0;
+    position: relative;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--primary);
+}
+
+.nav-menu a.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary);
+    border-radius: 2px;
+}
+
+.btn-nav {
+    margin-left: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--primary);
+    color: white !important;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-nav:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    box-shadow: 0 6px 15px rgba(var(--primary-rgb), 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: var(--foreground);
+    border: 2px solid var(--secondary);
+    color: white; /* Ensure secondary button text is white for dark theme */
+    box-shadow: 0 4px 10px rgba(var(--secondary-rgb), 0.3);
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-dark);
+    border-color: var(--secondary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(var(--secondary-rgb), 0.4);
+}
+
+/* --- Hero Section --- */
+.hero {
+    background: linear-gradient(135deg, var(--background) 0%, var(--muted) 100%);
+    padding: 10rem 0 6rem 0;
+    color: var(--foreground);
+    margin-top: 60px; /* Offset for fixed navbar */
+}
+
+.hero-content {
+    max-width: 800px;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+    /* Animation keyframes (same as before) */
+    animation: fadeInUp 1s ease-out 0.2s backwards;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    color: var(--muted-foreground);
+    animation: fadeInUp 1s ease-out 0.4s backwards;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    animation: fadeInUp 1s ease-out 0.6s backwards;
+}
+
+/* --- Sections --- */
+section {
+    padding: 4rem 0;
+}
+
+.features {
+    background-color: var(--muted);
+}
+
+.featured-services {
+    background-color: var(--background);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    text-align: center;
+    color: var(--muted-foreground);
+    margin-bottom: 3rem;
+}
+
+/* --- Feature Grid --- */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: var(--muted); /* Use muted background for better contrast in dark theme */
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(var(--primary-rgb), 0.15);
+    border-color: var(--primary);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--secondary); /* Use the exciting green for icons */
+}
+
+.feature-card h3 {
+    color: var(--foreground);
+    margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+    color: var(--muted-foreground);
+}
+
+/* --- CTA Section --- */
+.cta {
+    padding: 4rem 0;
+    text-align: center;
+    background: var(--muted); /* Use muted background for a dark-themed CTA block */
+    color: var(--foreground);
+}
+
+.cta.primary-bg {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+}
+
+.cta h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.cta p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+/* --- Footer --- */
+.footer {
+    background: var(--background);
+    color: var(--muted-foreground);
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.footer-links {
+    margin-top: 0.5rem;
+}
+
+.footer-links a {
+    color: var(--muted-foreground);
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+/* --- Scroll To Top Button --- */
+#scrollTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 99;
+    border: none;
+    outline: none;
+    background-color: var(--primary);
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 18px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s;
+}
+
+#scrollTopBtn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* --- Scroll Animation (Dynamic) --- */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transition-delay: var(--delay, 0s);
+}
+
+.animate-on-scroll.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Specific animations (optional) */
+.animate-left-delay {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    transition-delay: var(--delay, 0s);
+}
+
+.animate-left-delay.in-view {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* Keyframe for initial load hero animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Media Queries --- */
+@media (max-width: 768px) {
+    .nav-menu {
+        gap: 1rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
